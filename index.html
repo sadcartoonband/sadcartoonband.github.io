@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sad Cartoon</title>
+<meta name="description" content="Official site of Sad Cartoon. Listen, follow, and hear new releases first.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://sadcartoon.band/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sad Cartoon">
+<meta property="og:description" content="Official site of Sad Cartoon. Listen, follow, and hear new releases first.">
+<meta property="og:url" content="https://sadcartoon.band/">
+<meta property="og:image" content="https://sadcartoon.band/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sad Cartoon, blurred black-and-white group photo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="film" aria-hidden="true">
+  <video muted loop playsinline disablepictureinpicture tabindex="-1"></video>
+  <div class="dim"></div>
+</div>
+
+<header class="opening">
+  <div class="title">
+    <h1 class="brat">Sad Cartoon</h1>
+    <p id="countdown" role="timer" aria-label="Countdown to the new single" hidden></p>
+  </div>
+  <nav aria-label="Listen and follow"><ul id="links"></ul></nav>
+</header>
+
+<main>
+  <div class="photo">
+    <img src="photos/band-1400.jpg" srcset="photos/band-800.jpg 800w, photos/band-1400.jpg 1400w, photos/band-2200.jpg 2200w"
+      sizes="(min-width:800px) 76vw, 100vw" width="1400" height="933" loading="lazy"
+      alt="Black-and-white photo of the four members of Sad Cartoon standing on a hillside, blurred by motion.">
+  </div>
+
+  <!-- A future RELEASE section can go here: copy a <section> block and change its id, heading and contents -->
+
+  <section id="shows" aria-labelledby="h-shows" hidden>
+    <h2 id="h-shows">Shows</h2>
+    <ul id="show-list"></ul>
+  </section>
+
+  <section id="signup" aria-labelledby="signup-text">
+    <h2 id="signup-text"></h2>
+    <!-- Sends to Kit. The form number is set in content.js -->
+    <form>
+      <label for="email">Email address</label>
+      <input id="email" name="email_address" type="email" required placeholder="Your email" autocomplete="email">
+      <button type="submit">Join</button>
+    </form>
+    <p id="form-note" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <a id="booking"></a>
+  <button id="pause" type="button"><span></span></button>
+</footer>
+
+<script src="content.js"></script>
+<script src="render.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

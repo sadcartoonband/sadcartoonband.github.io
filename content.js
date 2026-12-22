@@ -1,0 +1,42 @@
+/* ============================================================
+   SAD CARTOON: EDIT THIS FILE TO CHANGE WORDS, LINKS AND SHOWS
+   Keep the quote marks and commas exactly where they are.
+   ============================================================ */
+window.SITE = {
+
+  // ---- LINKS (the row of logos, in this order) ----
+  // "icon" is the name of a file in the icons folder.
+  links: [
+    { name: "Spotify",     icon: "spotify",    url: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH" },
+    { name: "Apple Music", icon: "applemusic", url: "https://music.apple.com/artist/1769545675" },
+    { name: "Tidal",       icon: "tidal",      url: "https://tidal.com/artist/50584720" },
+    { name: "Bandcamp",    icon: "bandcamp",   url: "https://sadcartoon.bandcamp.com" },
+    { name: "YouTube",     icon: "youtube",    url: "https://www.youtube.com/@sadartoonx" },
+    { name: "Instagram",   icon: "instagram",  url: "https://instagram.com/sadcartoonx" },
+    { name: "TikTok",      icon: "tiktok",     url: "https://tiktok.com/@xsadcartoonx" },
+  ],
+
+  // ---- COUNTDOWN (under the band name) ----
+  // Date and time in New York. "-05:00" means New York winter time; use "-04:00" from mid-March to early November.
+  // To remove the countdown, set the date to "".
+  countdown: {
+    date: "2027-01-08T00:00:00-05:00",
+    after: "Out now",        // shown once it reaches zero
+    afterUrl: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH",
+  },
+
+  // ---- SHOWS ----
+  // Leave empty and the whole section disappears.
+  // To add one, put a line like this between the [ and ]:
+  //   { date: "DATE", city: "CITY", venue: "VENUE", tickets: "https://..." },
+  shows: [
+  ],
+
+  // ---- EMAIL SIGNUP ----
+  signupText: "Hear it first",
+  signupThanks: "Thanks. Check your email, and your spam folder.",
+  kitFormId: "10367459",   // the number of the "Hear it first" form in Kit
+
+  // ---- BOOKING ----
+  bookingEmail: "booking@sadcartoon.band",
+};

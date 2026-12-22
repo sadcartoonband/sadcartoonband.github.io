@@ -1,0 +1,72 @@
+/* Colors: change these to recolor the site */
+:root { --bg:#000; --text:#efece5; --quiet:#b5b1a8; }
+
+* { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+html { background:var(--bg); color:var(--text); -webkit-text-size-adjust:100%; }
+body { font-family:Anton,Impact,"Arial Narrow",sans-serif; font-size:17px; line-height:1.4; letter-spacing:.06em; text-align:center; text-transform:uppercase; overflow-x:hidden; }
+ul { list-style:none; }
+a { color:inherit; text-decoration:none; }
+a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.16em; }
+:focus-visible { outline:1px solid var(--text); outline-offset:4px; }
+
+/* Band name in brat lettering: Arial squeezed to Arial Narrow's width, very slightly soft.
+   Done this way because phones don't have Arial Narrow installed. */
+.brat { font-family:Arial,Helvetica,sans-serif; text-transform:lowercase; width:121.95%; margin-left:-10.975%; transform:scaleX(.82); filter:blur(.014em); }
+
+/* Video behind everything */
+.film { position:fixed; inset:0; height:100lvh; z-index:-1; background:#000; }
+.film video { display:block; width:100%; height:100%; object-fit:cover; animation:arrive 2.6s ease-out both; }
+.dim { position:absolute; inset:0; background:#000; opacity:.2; }
+@keyframes arrive { from { opacity:0 } to { opacity:1 } }
+
+/* Opening screen: name in the middle, logos in one row at the bottom */
+.opening { min-height:100svh; display:grid; grid-template-rows:1fr auto; padding:24px 20px 28px; }
+.title { align-self:center; }
+h1 { font-size:clamp(76px,13vw,176px); font-weight:400; line-height:.9; letter-spacing:-.03em;
+  text-shadow:0 0 .28em rgba(239,236,229,.17), 0 0 .8em rgba(239,236,229,.13); } /* the glow */
+/* Countdown: bold font with the title's soft glow */
+#countdown { display:flex; justify-content:center; gap:15px; margin-top:24px; font-size:16px; line-height:1; filter:blur(.3px); opacity:.92;
+  text-shadow:0 0 .45em rgba(239,236,229,.55), 0 0 1.2em rgba(239,236,229,.38); }
+#countdown b { display:inline-block; min-width:1.15em; font-weight:400; text-align:right; margin-right:.14em; font-variant-numeric:tabular-nums; }
+#countdown a { padding:14px; margin:-14px; }
+#links { display:flex; justify-content:space-between; max-width:520px; margin:0 auto; }
+#links a { display:grid; place-items:center; width:46px; height:46px; opacity:.88; transition:opacity .4s; }
+#links a:hover { opacity:1; }
+#links img { display:block; width:23px; height:23px; }
+
+.photo { width:100%; margin:22svh auto 0;
+  --x:linear-gradient(90deg, transparent 2%, rgba(0,0,0,.35) 9%, #000 26%, #000 74%, rgba(0,0,0,.35) 91%, transparent 98%);
+  --y:linear-gradient(transparent 2%, rgba(0,0,0,.35) 12%, #000 34%, #000 66%, rgba(0,0,0,.35) 88%, transparent 98%);
+  -webkit-mask-image:var(--x),var(--y); -webkit-mask-composite:source-in; mask-image:var(--x),var(--y); mask-composite:intersect; mask-repeat:no-repeat; clip-path:inset(1%); }
+/* The photo's edges dissolve into the video behind it */
+.photo img { display:block; width:100%; height:auto; filter:brightness(.9) contrast(1.06); }
+section { padding:0 24px; margin-top:22svh; }
+h2 { font-size:17px; font-weight:400; margin-bottom:14px; }
+#show-list { max-width:520px; margin:0 auto; }
+#show-list li { display:grid; grid-template-columns:auto 1fr auto; gap:20px; align-items:center; text-align:left; }
+#show-list a { padding:11px 0; }
+
+form { display:flex; max-width:380px; margin:0 auto; border-bottom:1px solid var(--quiet); }
+form:focus-within { border-color:var(--text); }
+label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+input { flex:1; min-width:0; height:50px; font:inherit; letter-spacing:.03em; color:var(--text); background:none; border:0; border-radius:0; outline:0; }
+input::placeholder { color:var(--quiet); opacity:1; text-transform:uppercase; letter-spacing:.06em; }
+input:-webkit-autofill { -webkit-text-fill-color:var(--text); transition:background-color 99999s; }
+button { min-width:46px; min-height:50px; font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--text); background:none; border:0; cursor:pointer; }
+form button { text-align:right; }
+#form-note { min-height:24px; margin-top:12px; font-size:14px; color:var(--quiet); }
+
+footer { display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:14svh; padding:0 24px 24px; }
+#booking { padding:11px 0; }
+/* Pause / play the background video */
+#pause { display:grid; place-items:center; opacity:.6; }
+#pause span { width:9px; height:12px; border:solid var(--text); border-width:0 2px; }
+#pause.paused span { width:0; height:0; border-width:6px 0 6px 10px; border-color:transparent transparent transparent var(--text); }
+
+@media (min-width:800px) {
+  .opening { padding-bottom:40px; }
+  #countdown { font-size:21px; gap:20px; margin-top:32px; }
+  .photo { width:min(76vw, 120svh); }
+}
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }

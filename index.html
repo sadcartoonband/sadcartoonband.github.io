@@ -18,14 +18,37 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sad Cartoon, blurred black-and-white group photo">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+<link rel="preload" as="image" href="video/loop-tall.jpg" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="font" type="font/woff2" href="fonts/anton.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="film" aria-hidden="true">
-  <video muted loop playsinline disablepictureinpicture tabindex="-1"></video>
+  <video muted autoplay loop playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+  <!-- Starts the video right here, before the rest of the page loads -->
+  <script>
+    (function () {
+      var v = document.querySelector(".film video"), tall = matchMedia("(max-aspect-ratio: 4/5)");
+      var film = window.film = { video: v, tall: tall,
+        still: matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData),
+        plays4k: v.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"') !== "" };
+      film.load = function () {
+        var f = "video/loop-" + (tall.matches ? "tall" : "wide");
+        var big = !tall.matches && film.plays4k && Math.max(innerWidth, innerHeight * 1.6) * devicePixelRatio > 2000;
+        v.poster = f + ".jpg";
+        if (film.still) { v.autoplay = false; v.preload = "none"; }
+        v.src = f + (big ? "-4k" : "") + ".mp4";
+        film.play();
+      };
+      film.play = function () {
+        if (film.still) return;
+        v.muted = true;
+        var p = v.play();
+        if (p) p.catch(function (e) { if (e.name === "NotAllowedError" && film.blocked) film.blocked(); else film.refused = e.name === "NotAllowedError"; });
+      };
+      film.load();
+    })();
+  </script>
   <div class="dim"></div>
 </div>
 
@@ -65,7 +88,6 @@
 
 <footer>
   <a id="booking"></a>
-  <button id="pause" type="button"><span></span></button>
 </footer>
 
 <script src="content.js"></script>

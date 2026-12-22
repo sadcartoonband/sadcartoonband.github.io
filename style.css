@@ -1,6 +1,8 @@
 /* Colors: change these to recolor the site */
 :root { --bg:#000; --text:#efece5; --quiet:#b5b1a8; }
 
+@font-face { font-family:Anton; src:url(fonts/anton.woff2) format("woff2"); font-display:swap; }
+
 * { box-sizing:border-box; margin:0; padding:0; }
 [hidden] { display:none !important; }
 html { background:var(--bg); color:var(--text); -webkit-text-size-adjust:100%; }
@@ -16,9 +18,8 @@ a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underli
 
 /* Video behind everything */
 .film { position:fixed; inset:0; height:100lvh; z-index:-1; background:#000; }
-.film video { display:block; width:100%; height:100%; object-fit:cover; animation:arrive 2.6s ease-out both; }
+.film video, .film img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; }
 .dim { position:absolute; inset:0; background:#000; opacity:.2; }
-@keyframes arrive { from { opacity:0 } to { opacity:1 } }
 
 /* Opening screen: name in the middle, logos in one row at the bottom */
 .opening { min-height:100svh; display:grid; grid-template-rows:1fr auto; padding:24px 20px 28px; }
@@ -59,10 +60,6 @@ form button { text-align:right; }
 
 footer { display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:14svh; padding:0 24px 24px; }
 #booking { padding:11px 0; }
-/* Pause / play the background video */
-#pause { display:grid; place-items:center; opacity:.6; }
-#pause span { width:9px; height:12px; border:solid var(--text); border-width:0 2px; }
-#pause.paused span { width:0; height:0; border-width:6px 0 6px 10px; border-color:transparent transparent transparent var(--text); }
 
 @media (min-width:800px) {
   .opening { padding-bottom:40px; }

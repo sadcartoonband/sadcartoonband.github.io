@@ -1,25 +1,27 @@
-// Background video: picks the phone or desktop cut (4K on sharp screens that can play it), darkens as you scroll,
-// and stays a still image for people who have motion turned off.
+// Background video. index.html starts it; this file keeps it playing and darkens it as you scroll.
+// It stays a still image for people who have motion turned off.
 (function () {
-  var v = document.querySelector(".film video"), dim = document.querySelector(".dim"), btn = document.getElementById("pause");
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
-  var tall = matchMedia("(max-aspect-ratio: 4/5)");
-  var plays4k = v.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"') !== "";
-  function load() {
-    var f = "video/loop-" + (tall.matches ? "tall" : "wide");
-    var big = !tall.matches && plays4k && Math.max(innerWidth, innerHeight * 1.6) * devicePixelRatio > 2000;
-    v.poster = f + ".jpg";
-    v.src = f + (big ? "-4k" : "") + ".mp4";
-    if (!still) v.play().catch(function () {});
-  }
+  var film = window.film, v = film.video, dim = document.querySelector(".dim"), stand;
   // If the 4K file won't play on this computer, use the regular one.
-  v.addEventListener("error", function () { if (plays4k && /-4k/.test(v.currentSrc || v.src)) { plays4k = false; load(); } });
-  v.preload = still ? "none" : "auto";
-  load();
-  tall.addEventListener("change", load);
-  function label() { btn.className = v.paused ? "paused" : ""; btn.setAttribute("aria-label", v.paused ? "Play background video" : "Pause background video"); }
-  v.addEventListener("play", label); v.addEventListener("pause", label); label();
-  btn.addEventListener("click", function () { if (v.paused) { still = false; v.play(); } else { still = true; v.pause(); } });
+  v.addEventListener("error", function () { if (film.plays4k && /-4k/.test(v.currentSrc || v.src)) { film.plays4k = false; film.load(); } });
+  film.tall.addEventListener("change", film.load);
+  // iPhones in Low Power Mode refuse to autoplay videos. Safari can show the same clip as a moving picture
+  // instead, and the first tap anywhere starts the real video.
+  film.blocked = function () {
+    if (stand || film.still) return;
+    stand = new Image();
+    stand.alt = "";
+    stand.onerror = function () { stand.remove(); };
+    stand.src = v.currentSrc || v.src;
+    v.after(stand);
+  };
+  if (film.refused) film.blocked();
+  v.addEventListener("playing", function () { if (stand) { stand.remove(); stand = null; } });
+  function nudge() { if (v.paused) film.play(); }
+  ["touchend", "click"].forEach(function (e) { document.addEventListener(e, nudge, { passive: true }); });
+  // Coming back from another app or tab
+  addEventListener("pageshow", nudge);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) nudge(); });
   var photo = document.querySelector(".photo"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function shade() {
     var h = innerHeight, r = photo.getBoundingClientRect();

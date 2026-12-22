@@ -1,15 +1,19 @@
-// Background video: picks the phone or desktop cut, darkens as you scroll,
+// Background video: picks the phone or desktop cut (4K on sharp screens that can play it), darkens as you scroll,
 // and stays a still image for people who have motion turned off.
 (function () {
   var v = document.querySelector(".film video"), dim = document.querySelector(".dim"), btn = document.getElementById("pause");
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
   var tall = matchMedia("(max-aspect-ratio: 4/5)");
+  var plays4k = v.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"') !== "";
   function load() {
     var f = "video/loop-" + (tall.matches ? "tall" : "wide");
+    var big = !tall.matches && plays4k && Math.max(innerWidth, innerHeight * 1.6) * devicePixelRatio > 2000;
     v.poster = f + ".jpg";
-    v.src = f + ".mp4";
+    v.src = f + (big ? "-4k" : "") + ".mp4";
     if (!still) v.play().catch(function () {});
   }
+  // If the 4K file won't play on this computer, use the regular one.
+  v.addEventListener("error", function () { if (plays4k && /-4k/.test(v.currentSrc || v.src)) { plays4k = false; load(); } });
   v.preload = still ? "none" : "auto";
   load();
   tall.addEventListener("change", load);

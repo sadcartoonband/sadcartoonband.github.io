@@ -22,10 +22,11 @@
   // Coming back from another app or tab
   addEventListener("pageshow", nudge);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) nudge(); });
-  var photo = document.querySelector(".photo"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var photo = document.querySelector(".photo"), more = document.querySelector(".more"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function shade() {
     var h = innerHeight, r = photo.getBoundingClientRect();
     dim.style.opacity = .2 + Math.min(1, scrollY / (h * .8)) * .5;
+    more.style.opacity = Math.max(0, 1 - scrollY / (h * .25));
     // Photo starts invisible and is fully there once it reaches the middle of the screen.
     var p = Math.max(0, Math.min(1, (h - r.top - r.height * .15) / (h * .5 + r.height * .35)));
     photo.style.opacity = calm ? 1 : p * p * (3 - 2 * p);

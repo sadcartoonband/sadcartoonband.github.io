@@ -30,7 +30,7 @@
     (function () {
       var v = document.querySelector(".film video"), tall = matchMedia("(max-aspect-ratio: 4/5)");
       var film = window.film = { video: v, tall: tall,
-        still: matchMedia("(prefers-reduced-motion: reduce)").matches || !!(navigator.connection && navigator.connection.saveData),
+        still: !!(navigator.connection && navigator.connection.saveData),
         plays4k: v.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0"') !== "" };
       film.load = function () {
         var f = "video/loop-" + (tall.matches ? "tall" : "wide");

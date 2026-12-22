@@ -1,5 +1,5 @@
 // Background video. index.html starts it; this file keeps it playing and darkens it as you scroll.
-// It stays a still image for people who have motion turned off.
+// It plays even with Reduce Motion on. It stays a still image only when a browser asks to save data.
 (function () {
   var film = window.film, v = film.video, dim = document.querySelector(".dim"), stand;
   // If the 4K file won't play on this computer, use the regular one.

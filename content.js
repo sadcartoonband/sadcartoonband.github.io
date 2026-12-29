@@ -11,7 +11,7 @@ window.SITE = {
     { name: "Apple Music", icon: "applemusic", url: "https://music.apple.com/artist/1769545675" },
     { name: "Tidal",       icon: "tidal",      url: "https://tidal.com/artist/50584720" },
     { name: "Bandcamp",    icon: "bandcamp",   url: "https://sadcartoon.bandcamp.com" },
-    { name: "YouTube",     icon: "youtube",    url: "https://www.youtube.com/@sadartoonx" },
+    { name: "YouTube",     icon: "youtube",    url: "https://www.youtube.com/@sadcartoonx" },
     { name: "Instagram",   icon: "instagram",  url: "https://instagram.com/sadcartoonx" },
     { name: "TikTok",      icon: "tiktok",     url: "https://tiktok.com/@xsadcartoonx" },
   ],

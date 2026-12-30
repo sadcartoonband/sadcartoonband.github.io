@@ -14,12 +14,16 @@
   // Countdown
   var c = S.countdown, box = document.getElementById("countdown"), end = c && c.date ? Date.parse(c.date) : NaN;
   if (!isNaN(end)) {
+    var pre = null;
+    if (S.presave && S.presave.url && end > Date.now()) {
+      pre = link(S.presave.text, S.presave.url); pre.id = "presave"; box.after(pre);
+    }
     var parts = ["d", "h", "m", "s"].map(function (u) {
       var s = el("span"), n = el("b"); s.append(n, u); box.append(s); return n;
     });
     var tick = function () {
       var t = Math.ceil((end - Date.now()) / 1000);
-      if (t <= 0) { clearInterval(timer); box.removeAttribute("role"); box.removeAttribute("aria-label"); box.replaceChildren(link(c.after, c.afterUrl)); return; }
+      if (t <= 0) { clearInterval(timer); if (pre) pre.remove(); box.removeAttribute("role"); box.removeAttribute("aria-label"); box.replaceChildren(link(c.after, c.afterUrl)); return; }
       [Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].forEach(function (v, i) {
         parts[i].textContent = String(v).padStart(2, "0");
       });

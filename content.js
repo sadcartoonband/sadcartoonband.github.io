@@ -25,6 +25,14 @@ window.SITE = {
     afterUrl: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH",
   },
 
+  // ---- PRE-SAVE (under the countdown) ----
+  // Disappears by itself when the countdown reaches zero.
+  // To remove it sooner, set the url to "".
+  presave: {
+    text: "Pre-save",
+    url: "https://distrokid.com/hyperfollow/sadcartoon/so-why-did-i-do-it",
+  },
+
   // ---- SHOWS ----
   // Leave empty and the whole section disappears.
   // To add one, put a line like this between the [ and ]:

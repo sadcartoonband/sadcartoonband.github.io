@@ -34,9 +34,9 @@ window.SITE = {
     services: [
       { name: "Spotify",       icon: "spotify",      url: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH" },
       { name: "Apple Music",   icon: "applemusic",   url: "https://music.apple.com/artist/1769545675" },
+      { name: "Tidal",         icon: "tidal",        url: "https://tidal.com/artist/50584720" },
       { name: "YouTube Music", icon: "youtubemusic", url: "https://music.youtube.com/channel/UCLL547LXAXX0fnssu4AMphA" },
       { name: "Amazon Music",  icon: "amazonmusic",  url: "" },
-      { name: "Tidal",         icon: "tidal",        url: "https://tidal.com/artist/50584720" },
       { name: "Pandora",       icon: "pandora",      url: "https://www.pandora.com/artist/sad-cartoon/AR47mg47xVdc9qV" },
       { name: "Deezer",        icon: "deezer",       url: "https://www.deezer.com/artist/282966621" },
     ],

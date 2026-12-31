@@ -35,8 +35,8 @@ h1 { font-size:clamp(76px,13vw,176px); font-weight:400; line-height:.9; letter-s
 .listen button { min-height:44px; padding:0 20px; margin:-14px 0; text-shadow:inherit; }
 .listen p { opacity:.8; }
 .listen ul { display:flex; flex-wrap:wrap; justify-content:center; margin-top:10px; }
-.listen li a { display:block; padding:12px clamp(5px, 2.4vw, 14px); }
-.listen img { display:block; width:28px; height:28px; }
+.listen li a { display:block; padding:12px clamp(7px, 2.8vw, 14px); }
+.listen img { display:block; width:23px; height:23px; }
 /* Pre-save link: the band name's lettering and glow */
 #presave { display:inline-block; margin-top:16px; padding:12px 20px; font:400 22px/1 Arial,Helvetica,sans-serif; letter-spacing:-.03em; text-transform:lowercase; transform:scaleX(.82); filter:blur(.01em);
   text-shadow:0 0 .09em rgba(239,236,229,.5), 0 0 .4em rgba(239,236,229,.45), 0 0 1em rgba(239,236,229,.35); }

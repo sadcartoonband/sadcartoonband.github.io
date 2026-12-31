@@ -21,8 +21,21 @@ window.SITE = {
   // To remove the countdown, set the date to "".
   countdown: {
     date: "2027-01-08T00:00:00-05:00",
-    after: "Out now",        // shown once it reaches zero
-    afterUrl: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH",
+    after: "Listen here",    // shown once it reaches zero; tapping it opens the list below
+  },
+
+  // ---- LISTEN HERE (opens when someone taps "Listen here") ----
+  // Until the song's own links exist, these go to the band's page on each service.
+  // On release day, replace each url with the link to the song.
+  // To see it before then, add ?out to the address: sadcartoon.band/?out
+  listen: {
+    question: "Where do you listen?",
+    services: [
+      { name: "Spotify",     url: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH" },
+      { name: "Apple Music", url: "https://music.apple.com/artist/1769545675" },
+      { name: "Tidal",       url: "https://tidal.com/artist/50584720" },
+      { name: "YouTube",     url: "https://www.youtube.com/@sadcartoonx" },
+    ],
   },
 
   // ---- PRE-SAVE (under the countdown) ----

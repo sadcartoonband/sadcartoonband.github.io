@@ -34,6 +34,8 @@ h1 { font-size:clamp(76px,13vw,176px); font-weight:400; line-height:.9; letter-s
 /* Pre-save link: the band name's lettering and glow */
 #presave { display:inline-block; margin-top:16px; padding:12px 20px; font:400 22px/1 Arial,Helvetica,sans-serif; letter-spacing:-.03em; text-transform:lowercase; transform:scaleX(.82); filter:blur(.01em);
   text-shadow:0 0 .09em rgba(239,236,229,.5), 0 0 .4em rgba(239,236,229,.45), 0 0 1em rgba(239,236,229,.35); }
+/* While it sits under the email box, it matches the signup line */
+#signup #presave { margin-top:8px; font:inherit; letter-spacing:inherit; text-transform:inherit; transform:none; filter:none; text-shadow:none; }
 #links { display:flex; justify-content:space-between; max-width:520px; margin:0 auto; }
 #links a { display:grid; place-items:center; width:46px; height:46px; opacity:.88; transition:opacity .4s; }
 #links a:hover { opacity:1; }
@@ -41,6 +43,11 @@ h1 { font-size:clamp(76px,13vw,176px); font-weight:400; line-height:.9; letter-s
 
 /* Scroll arrow: drifts gently, fades out once you scroll (film.js) */
 .more { justify-self:center; display:grid; place-items:center; width:72px; height:48px; margin-top:14px; filter:drop-shadow(0 0 5px rgba(239,236,229,.45)); animation:drift 2.4s ease-in-out infinite; }
+.more:hover { text-decoration:none; }
+/* "Can't wait?" above the arrow: the band name's lettering and glow */
+.more:has(span) { width:auto; height:auto; padding:8px 20px; }
+.more span { margin-bottom:8px; font:400 22px/1 Arial,Helvetica,sans-serif; letter-spacing:-.03em; text-transform:lowercase; white-space:nowrap; transform:scaleX(.82);
+  text-shadow:0 0 .09em rgba(239,236,229,.5), 0 0 .4em rgba(239,236,229,.45), 0 0 1em rgba(239,236,229,.35); }
 @keyframes drift { 50% { transform:translateY(7px); } }
 
 .photo { width:100%; margin:22svh auto 0; scroll-margin-top:10svh;

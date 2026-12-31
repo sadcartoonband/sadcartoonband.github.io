@@ -33,6 +33,17 @@ window.SITE = {
     url: "https://distrokid.com/hyperfollow/sadcartoon/so-why-did-i-do-it",
   },
 
+  // ---- EARLY LISTEN (until the song is emailed to the list) ----
+  // Until this New York date and time, the first screen shows arrowText above the arrow,
+  // and the pre-save link sits under the email box. After it, everything goes back by itself.
+  // To turn this off sooner, set until to "".
+  early: {
+    until: "2027-01-06T12:00:00-05:00",
+    arrowText: "Can't wait?",
+    signupText: "Hear it two days early",
+    presaveText: "Pre-save for January 8",
+  },
+
   // ---- SHOWS ----
   // Leave empty and the whole section disappears.
   // To add one, put a line like this between the [ and ]:

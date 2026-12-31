@@ -13,8 +13,8 @@
 
   // Countdown
   var c = S.countdown, box = document.getElementById("countdown"), end = c && c.date ? Date.parse(c.date) : NaN;
+  var pre = null;
   if (!isNaN(end)) {
-    var pre = null;
     if (S.presave && S.presave.url && end > Date.now()) {
       pre = link(S.presave.text, S.presave.url); pre.id = "presave"; box.after(pre);
     }
@@ -47,7 +47,22 @@
     });
   }
 
-  document.getElementById("signup-text").textContent = S.signupText;
+  // Early listen: until the song is emailed out, the arrow leads to the signup and the pre-save waits below it
+  var E = S.early, until = E && E.until ? Date.parse(E.until) : NaN, more = document.querySelector(".more"), hint = el("span");
+  function early(on) {
+    document.getElementById("signup-text").textContent = on ? E.signupText : S.signupText;
+    if (on) { hint.textContent = E.arrowText; more.prepend(hint); more.removeAttribute("aria-label"); more.href = "#signup"; }
+    else { hint.remove(); more.setAttribute("aria-label", "Scroll down"); more.href = "#band"; }
+    if (pre) {
+      pre.textContent = on ? E.presaveText : S.presave.text;
+      if (on) document.getElementById("signup").append(pre); else if (pre.isConnected) box.after(pre);
+    }
+  }
+  if (until > Date.now()) {
+    early(true);
+    var wait = setInterval(function () { if (Date.now() >= until) { clearInterval(wait); early(false); } }, 1000);
+  } else early(false);
+
   var b = document.getElementById("booking");
   b.textContent = S.bookingEmail; b.href = "mailto:" + S.bookingEmail;
 

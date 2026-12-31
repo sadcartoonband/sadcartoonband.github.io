@@ -21,8 +21,25 @@ window.SITE = {
   // To remove the countdown, set the date to "".
   countdown: {
     date: "2027-01-08T00:00:00-05:00",
-    after: "Out now",        // shown once it reaches zero
-    afterUrl: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH",
+    after: "Listen here",    // shown once it reaches zero; tapping it opens the list below
+  },
+
+  // ---- LISTEN HERE (opens when someone taps "Listen here") ----
+  // Until the song's own links exist, these go to the band's page on each service.
+  // On release day, replace each url with the link to the song.
+  // A service with an empty url ("") stays hidden.
+  // To see it before then, add ?out to the address: sadcartoon.band/?out
+  listen: {
+    question: "Where do you listen?",
+    services: [
+      { name: "Spotify",       icon: "spotify",      url: "https://open.spotify.com/artist/0tSTJKNldJPrkMYF5lU8pH" },
+      { name: "Apple Music",   icon: "applemusic",   url: "https://music.apple.com/artist/1769545675" },
+      { name: "YouTube Music", icon: "youtubemusic", url: "https://music.youtube.com/channel/UCLL547LXAXX0fnssu4AMphA" },
+      { name: "Amazon Music",  icon: "amazonmusic",  url: "" },
+      { name: "Tidal",         icon: "tidal",        url: "https://tidal.com/artist/50584720" },
+      { name: "Pandora",       icon: "pandora",      url: "https://www.pandora.com/artist/sad-cartoon/AR47mg47xVdc9qV" },
+      { name: "Deezer",        icon: "deezer",       url: "https://www.deezer.com/artist/282966621" },
+    ],
   },
 
   // ---- PRE-SAVE (under the countdown) ----
@@ -53,6 +70,7 @@ window.SITE = {
 
   // ---- EMAIL SIGNUP ----
   signupText: "Hear it first",
+  signupAfter: "Join our list",   // replaces the line above once the countdown reaches zero
   signupThanks: "Thanks. Check your email, and your spam folder.",
   kitFormId: "10367459",   // the number of the "Hear it first" form in Kit
 

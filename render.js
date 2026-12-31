@@ -13,22 +13,6 @@
 
   // Countdown
   var c = S.countdown, box = document.getElementById("countdown"), end = c && c.date ? Date.parse(c.date) : NaN;
-  // Add ?out to the address to see the page as it will be once the countdown ends.
-  var out = /[?&]out\b/.test(location.search);
-  if (out) end = Date.now();
-  // "Listen here": asks which service, then links to each one
-  function listen() {
-    var ask = el("button", c.after);
-    ask.type = "button";
-    ask.addEventListener("click", function () {
-      var list = el("ul");
-      S.listen.services.forEach(function (s) { var li = el("li"); li.append(link(s.name, s.url)); list.append(li); });
-      box.replaceChildren(el("p", S.listen.question), list);
-      list.querySelector("a").focus({ preventScroll: true });
-    });
-    box.className = "listen";
-    box.replaceChildren(ask);
-  }
   var pre = null;
   if (!isNaN(end)) {
     if (S.presave && S.presave.url && end > Date.now()) {
@@ -39,7 +23,7 @@
     });
     var tick = function () {
       var t = Math.ceil((end - Date.now()) / 1000);
-      if (t <= 0) { clearInterval(timer); if (pre) pre.remove(); box.removeAttribute("role"); box.removeAttribute("aria-label"); listen(); return; }
+      if (t <= 0) { clearInterval(timer); if (pre) pre.remove(); box.removeAttribute("role"); box.removeAttribute("aria-label"); box.replaceChildren(link(c.after, c.afterUrl)); return; }
       [Math.floor(t / 86400), Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].forEach(function (v, i) {
         parts[i].textContent = String(v).padStart(2, "0");
       });
@@ -64,7 +48,7 @@
   }
 
   // Early listen: until the song is emailed out, the arrow leads to the signup and the pre-save waits below it
-  var E = S.early, until = E && E.until && !out ? Date.parse(E.until) : NaN, more = document.querySelector(".more"), hint = el("span");
+  var E = S.early, until = E && E.until ? Date.parse(E.until) : NaN, more = document.querySelector(".more"), hint = el("span");
   function early(on) {
     document.getElementById("signup-text").textContent = on ? E.signupText : S.signupText;
     if (on) { hint.textContent = E.arrowText; more.prepend(hint); more.removeAttribute("aria-label"); more.href = "#signup"; }
